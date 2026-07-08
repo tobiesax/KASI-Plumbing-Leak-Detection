@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Geyser Replacement | SANS 10254 Compliant | Kasi Plumbing</title>
+    <meta name="description" content="24/7 emergency geyser replacement in Randburg, Sandton & Bryanston. SANS 10254 compliant installs, OUTsurance & Discovery claim assistance. 45-min dispatch.">
+    <link rel="canonical" href="https://kasiplumbing.co.za/emergency-geyser.html">
+
+    <!-- Tailwind & Alpine.js via CDN for rapid asset creation -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232563eb' d='M12 2C8 8 4 12.5 4 16a8 8 0 0 0 16 0c0-3.5-4-8-8-14z'/%3E%3C/svg%3E">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": "Emergency Geyser Replacement",
+        "name": "SANS 10254 Compliant Geyser Replacement",
+        "description": "Emergency geyser burst response and SANS 10254 compliant replacement, including insurance Certificate of Compliance issuance for burst-geyser claims.",
+        "provider": {
+            "@type": "Plumber",
+            "name": "Kasi Leak Detectors & Plumbing",
+            "telephone": "+27115550123",
+            "areaServed": ["Randburg", "Sandton", "Bryanston", "Douglasdale", "Morningside"]
+        },
+        "areaServed": {
+            "@type": "City",
+            "name": "Johannesburg"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Will my insurance cover a burst geyser replacement?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Most insurers, including OUTsurance and Discovery Insure, will only honour a burst-geyser claim if the failed installation was compliant with SANS 10254 at the time it burst. We issue a same-day Certificate of Compliance with every replacement so your claim isn't rejected on a technicality."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is SANS 10254 and why does it matter?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "SANS 10254 is the South African national standard governing the installation, maintenance and repair of fixed electric storage water heaters (geysers). It covers drip trays, pressure control valves, vacuum breakers, non-return valves, isolation valves and safe access. A non-compliant installation can void both your warranty and your insurance claim."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How fast can you replace a burst geyser?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Our crews are on-site within 45 minutes across Randburg, Sandton and Bryanston, and a standard like-for-like geyser swap-out is typically completed the same day, including the Certificate of Compliance."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased" x-data="{ localArea: 'Randburg', openFaq: 1, mobileNavOpen: false }">
+
+    <!-- Top Urgent Notice Bar -->
+    <div class="bg-red-600 text-white text-xs md:text-sm font-bold text-center py-2 px-4 sticky top-0 z-50 shadow-md">
+        &#9889; Loadshedding Alert: Our backup solar systems &amp; tools ensure 100% operation during grid outages.
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3">
+                <div class="bg-blue-600 text-white p-2 rounded-lg font-black tracking-tight text-xl">KP</div>
+                <div>
+                    <span class="text-xl font-extrabold text-slate-900 block leading-none">KASI</span>
+                    <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">Plumbing & Leak Detection</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex space-x-8 font-semibold text-sm text-slate-600">
+                <a href="/emergency-geyser.html" class="text-blue-600 border-b-2 border-blue-600 pb-1" aria-current="page">Geyser Repair</a>
+                <a href="/leak-detection.html" class="hover:text-blue-600 transition">Leak Detection</a>
+                <a href="/locations/bryanston.html" class="hover:text-blue-600 transition">Bryanston Office</a>
+                <a href="/locations/sandton.html" class="hover:text-blue-600 transition">Sandton Office</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="tel:+27115550123" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 sm:px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition inline-flex items-center space-x-2 whitespace-nowrap">
+                    <span class="hidden sm:inline">Call 011 555 0123</span>
+                    <span class="sm:hidden">Call Now</span>
+                </a>
+                <button @click="mobileNavOpen = !mobileNavOpen" :aria-expanded="mobileNavOpen ? 'true' : 'false'" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 text-slate-600">
+                    <svg x-show="!mobileNavOpen" viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <svg x-show="mobileNavOpen" x-cloak viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Panel -->
+        <div x-show="mobileNavOpen" x-cloak x-transition @click.outside="mobileNavOpen = false" class="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+            <a href="/emergency-geyser.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-blue-600">Geyser Repair</a>
+            <a href="/leak-detection.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Leak Detection</a>
+            <a href="/locations/bryanston.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Bryanston Office</a>
+            <a href="/locations/sandton.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Sandton Office</a>
+        </div>
+    </header>
+
+    <!-- Hero Content & Intake Engine -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <!-- Copy Frame -->
+        <div class="lg:col-span-7 space-y-6 relative">
+
+            <!-- Decorative 3D Hero Illustration: Geyser Tank + Compliance Shield -->
+            <svg viewBox="0 0 200 200" aria-hidden="true" class="hidden lg:block absolute -top-6 right-0 w-44 h-44 pointer-events-none select-none drop-shadow-xl anim-pop-in" style="animation-delay:0.1s">
+                <defs>
+                    <linearGradient id="geyTankGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#93c5fd"/>
+                        <stop offset="45%" stop-color="#2563eb"/>
+                        <stop offset="100%" stop-color="#1e3a8a"/>
+                    </linearGradient>
+                    <linearGradient id="geyCapGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#dbeafe"/>
+                        <stop offset="100%" stop-color="#60a5fa"/>
+                    </linearGradient>
+                    <radialGradient id="geyGlow" cx="50%" cy="35%" r="60%">
+                        <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="geyShieldGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#34d399"/>
+                        <stop offset="100%" stop-color="#047857"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="90" r="85" fill="url(#geyGlow)"/>
+                <ellipse cx="100" cy="172" rx="52" ry="10" fill="#0f172a" opacity="0.12"/>
+                <rect x="58" y="55" width="84" height="105" rx="30" fill="url(#geyTankGrad)"/>
+                <ellipse cx="100" cy="55" rx="42" ry="16" fill="url(#geyCapGrad)"/>
+                <ellipse cx="100" cy="55" rx="42" ry="16" fill="none" stroke="#1e3a8a" stroke-opacity="0.15" stroke-width="2"/>
+                <ellipse cx="80" cy="80" rx="14" ry="34" fill="#ffffff" opacity="0.25"/>
+                <rect x="92" y="30" width="16" height="20" rx="4" fill="#1e3a8a"/>
+                <circle cx="100" cy="26" r="7" fill="#1e40af"/>
+                <rect x="46" y="160" width="108" height="14" rx="7" fill="#1e293b"/>
+                <path d="M148 118 L172 128 C172 148 162 164 148 172 C134 164 124 148 124 128 Z" fill="url(#geyShieldGrad)"/>
+                <path d="M138 146 L146 154 L160 136" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <div class="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 border border-blue-200 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase anim-fade-up" style="animation-delay:0.05s">
+                <span>&#128205; Dispatching From: </span>
+                <span x-text="localArea" class="underline"></span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-none lg:max-w-xl anim-fade-up" style="animation-delay:0.15s">
+                Burst Geyser? <span class="text-blue-600 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">SANS 10254 Compliant</span> Replacement, Same Day.
+            </h1>
+
+            <p class="text-lg text-slate-600 max-w-2xl leading-relaxed anim-fade-up" style="animation-delay:0.25s">
+                A burst geyser doesn't just soak a ceiling &mdash; a non-compliant installation can also get your insurance claim declined. Every Kasi replacement is installed to the full SANS 10254 standard and backed by a same-day Certificate of Compliance, so your claim with OUTsurance, Discovery Insure or any other insurer stands up to scrutiny.
+            </p>
+
+            <!-- Interactive Suburb Filter -->
+            <div class="p-4 bg-white border border-slate-200 rounded-2xl space-y-3 shadow-sm anim-fade-up" style="animation-delay:0.35s">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Select your area for precise team status:</p>
+                <div class="flex flex-wrap gap-2">
+                    <button @click="localArea = 'Randburg'; document.getElementById('formLocation').value = 'Randburg'" :class="localArea === 'Randburg' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Randburg Hub</button>
+                    <button @click="localArea = 'Bryanston'; document.getElementById('formLocation').value = 'Bryanston'" :class="localArea === 'Bryanston' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Bryanston / Douglasdale</button>
+                    <button @click="localArea = 'Sandton'; document.getElementById('formLocation').value = 'Sandton'" :class="localArea === 'Sandton' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Sandton / Morningside</button>
+                </div>
+                <p class="text-sm text-emerald-600 font-medium flex items-center pt-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping mr-2 inline-block"></span>
+                    Standby geyser specialist available in <span x-text="localArea" class="font-bold ml-1"></span>.
+                </p>
+            </div>
+
+            <!-- Trust Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 anim-fade-up" style="animation-delay:0.45s">
+                <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
+                    <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mx-auto mb-1 text-blue-600"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <p class="text-lg font-black text-blue-600">45<span class="text-xs align-top">min</span></p>
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Dispatch time</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
+                    <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mx-auto mb-1 text-blue-600"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <p class="text-lg font-black text-blue-600">SANS 10254</p>
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Fully compliant</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
+                    <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mx-auto mb-1 text-blue-600"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <p class="text-lg font-black text-blue-600">Same-Day</p>
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">CoC issued</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
+                    <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mx-auto mb-1 text-blue-600"><path d="M4 21V9l8-5 8 5v12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    <p class="text-lg font-black text-blue-600">PIRB</p>
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Registered installer</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Automation Lead Form Engine -->
+        <div class="lg:col-span-5 anim-fade-up" style="animation-delay:0.2s">
+            <div class="bg-white border border-slate-200 shadow-2xl rounded-3xl p-6 sm:p-8 space-y-6">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-900 tracking-tight">Deploy Fleet Engine</h2>
+                    <p class="text-sm text-slate-500 mt-1">Our system coordinates your inquiry instantly via WhatsApp for rapid dispatching.</p>
+                </div>
+
+                <form id="kasiAutomationForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Your Full Name</label>
+                        <input type="text" id="formName" required placeholder="Sipho Dlamini" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none font-medium transition text-slate-900">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">WhatsApp Cell Number</label>
+                        <input type="tel" id="formPhone" required placeholder="083 123 4567" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none font-medium transition text-slate-900">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Current Suburb</label>
+                            <input type="text" id="formLocation" required placeholder="e.g. Bryanston" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none font-medium transition text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Emergency Type</label>
+                            <select id="formIncident" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none font-medium transition bg-white text-slate-900">
+                                <option value="Burst Geyser" selected>Burst Geyser</option>
+                                <option value="Underground Leak">Pipe Burst / Leak</option>
+                                <option value="Blocked Drain">Blocked Drain</option>
+                                <option value="General Plumbing">Other Repair</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Briefly Describe the Damage</label>
+                        <textarea id="formDetails" rows="3" required placeholder="Geyser burst in the roof, water coming through the ceiling board..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none font-medium transition text-slate-900"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-150 flex justify-center items-center space-x-2">
+                        <span>Initiate AI WhatsApp Dispatch</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- SANS 10254 Compliance Section -->
+    <section class="bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            <div class="max-w-2xl mb-12">
+                <p class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Compliance, Not Corners</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Every Replacement Meets SANS 10254 &mdash; In Full</h2>
+                <p class="text-slate-600 mt-4 leading-relaxed">
+                    SANS 10254 is the national standard for the installation, repair and maintenance of fixed electric storage water heaters in South Africa. Skip any one of these checkpoints and you risk a fire hazard, a voided warranty, or an insurer refusing your claim outright. We check every box, every time.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:0ms">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-black mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">01</div>
+                    <h3 class="font-bold text-slate-900 mb-1">Drip Tray & Overflow</h3>
+                    <p class="text-sm text-slate-600">Correctly sized tray with an overflow pipe routed to a visible outdoor discharge point.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:60ms">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-black mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">02</div>
+                    <h3 class="font-bold text-slate-900 mb-1">Pressure Control Valve</h3>
+                    <p class="text-sm text-slate-600">PCV set and tested to 400kPa to stop over-pressurisation from bursting the tank.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:120ms">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-black mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">03</div>
+                    <h3 class="font-bold text-slate-900 mb-1">Vacuum Breakers</h3>
+                    <p class="text-sm text-slate-600">Fitted on both hot and cold lines to prevent tank collapse when the water supply cuts out.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:180ms">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-black mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">04</div>
+                    <h3 class="font-bold text-slate-900 mb-1">Non-Return Valve</h3>
+                    <p class="text-sm text-slate-600">Installed on the cold feed to stop backflow contaminating the municipal supply.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:240ms">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-black mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">05</div>
+                    <h3 class="font-bold text-slate-900 mb-1">Temperature & Pressure Valve</h3>
+                    <p class="text-sm text-slate-600">A functioning T&P relief valve as the last line of defence against tank over-pressure.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:300ms">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-black mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">06</div>
+                    <h3 class="font-bold text-slate-900 mb-1">Insulated Pipework</h3>
+                    <p class="text-sm text-slate-600">First metre of hot and cold pipework lagged to cut standing heat loss.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:360ms">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-black mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">07</div>
+                    <h3 class="font-bold text-slate-900 mb-1">Safe Access & Isolation</h3>
+                    <p class="text-sm text-slate-600">Roof access, platform and an isolation valve positioned for safe future maintenance.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:420ms">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-black mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">08</div>
+                    <h3 class="font-bold text-slate-900 mb-1">Registered Installer + CoC</h3>
+                    <p class="text-sm text-slate-600">Installed by a qualified, registered plumber and signed off with a same-day Certificate of Compliance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insurance Claims Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-6 space-y-5 reveal">
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Insurance Claim Assistance</p>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                We Handle The Paperwork. You Get The Payout.
+            </h2>
+            <p class="text-slate-600 leading-relaxed">
+                Homeowners insured with <span class="font-bold text-slate-900">OUTsurance</span>, <span class="font-bold text-slate-900">Discovery Insure</span> and most other major South African insurers only get a burst-geyser claim honoured when the installation can be proven SANS 10254 compliant at the time of failure. An old, non-compliant geyser is one of the most common reasons claims get knocked back.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+                We photograph the failure on arrival, replace the unit to full standard, and hand you a same-day Certificate of Compliance your insurer's assessor can't argue with.
+            </p>
+            <p class="text-xs text-slate-400 leading-relaxed border-l-2 border-slate-200 pl-3">
+                Kasi Leak Detectors & Plumbing is an independent registered plumbing contractor. We are not affiliated with, and do not represent, OUTsurance or Discovery Insure &mdash; we simply install to the standard their assessors require.
+            </p>
+        </div>
+
+        <div class="lg:col-span-6 reveal" style="transition-delay:120ms">
+            <div class="bg-white border border-slate-200 shadow-xl rounded-3xl p-6 sm:p-8">
+                <h3 class="text-lg font-black text-slate-900 mb-6">How A Claim-Backed Replacement Works</h3>
+                <ol class="space-y-5">
+                    <li class="flex items-start space-x-4">
+                        <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">1</span>
+                        <div>
+                            <p class="font-bold text-slate-900">Call or dispatch online</p>
+                            <p class="text-sm text-slate-600">We're on-site within 45 minutes to assess and contain the damage.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start space-x-4">
+                        <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">2</span>
+                        <div>
+                            <p class="font-bold text-slate-900">Photographic assessment</p>
+                            <p class="text-sm text-slate-600">Timestamped photos of the failed unit for your claim submission.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start space-x-4">
+                        <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">3</span>
+                        <div>
+                            <p class="font-bold text-slate-900">Same-day compliant replacement</p>
+                            <p class="text-sm text-slate-600">Full SANS 10254 install with a stocked, like-for-like geyser unit.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start space-x-4">
+                        <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(5,150,105,0.35)]">4</span>
+                        <div>
+                            <p class="font-bold text-slate-900">Certificate of Compliance issued</p>
+                            <p class="text-sm text-slate-600">Handed over on the day, ready to attach to your insurance claim.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="bg-white border-t border-slate-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            <h2 class="text-3xl font-black text-slate-900 tracking-tight mb-8 text-center">Geyser Emergency FAQ</h2>
+
+            <div class="space-y-3">
+                <div class="border border-slate-200 rounded-2xl overflow-hidden reveal">
+                    <button @click="openFaq = openFaq === 1 ? null : 1" :aria-expanded="openFaq === 1 ? 'true' : 'false'" class="w-full flex justify-between items-center text-left px-5 py-4 font-bold text-slate-900">
+                        <span>Will my insurance cover a burst geyser?</span>
+                        <span :class="openFaq === 1 ? 'rotate-45' : ''" class="text-blue-600 text-xl font-black transition-transform">+</span>
+                    </button>
+                    <div x-show="openFaq === 1"
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 -translate-y-1"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100"
+                         x-transition:leave-end="opacity-0"
+                         class="px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                        Most insurers, including OUTsurance and Discovery Insure, will only honour a burst-geyser claim if the failed installation was compliant with SANS 10254 at the time it burst. We issue a same-day Certificate of Compliance with every replacement so your claim isn't rejected on a technicality.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden reveal" style="transition-delay:80ms">
+                    <button @click="openFaq = openFaq === 2 ? null : 2" :aria-expanded="openFaq === 2 ? 'true' : 'false'" class="w-full flex justify-between items-center text-left px-5 py-4 font-bold text-slate-900">
+                        <span>What is SANS 10254 and why does it matter?</span>
+                        <span :class="openFaq === 2 ? 'rotate-45' : ''" class="text-blue-600 text-xl font-black transition-transform">+</span>
+                    </button>
+                    <div x-show="openFaq === 2"
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 -translate-y-1"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100"
+                         x-transition:leave-end="opacity-0"
+                         class="px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                        SANS 10254 is the South African national standard governing the installation, maintenance and repair of fixed electric storage water heaters. It covers drip trays, pressure control valves, vacuum breakers, non-return valves, isolation valves and safe access. A non-compliant installation can void both your warranty and your insurance claim.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden reveal" style="transition-delay:160ms">
+                    <button @click="openFaq = openFaq === 3 ? null : 3" :aria-expanded="openFaq === 3 ? 'true' : 'false'" class="w-full flex justify-between items-center text-left px-5 py-4 font-bold text-slate-900">
+                        <span>How fast can you replace a burst geyser?</span>
+                        <span :class="openFaq === 3 ? 'rotate-45' : ''" class="text-blue-600 text-xl font-black transition-transform">+</span>
+                    </button>
+                    <div x-show="openFaq === 3"
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 -translate-y-1"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100"
+                         x-transition:leave-end="opacity-0"
+                         class="px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                        Our crews are on-site within 45 minutes across Randburg, Sandton and Bryanston, and a standard like-for-like geyser swap-out is typically completed the same day, including the Certificate of Compliance.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-slate-900 text-slate-400 overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-500"></div>
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-blue-600 rounded-full opacity-10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-emerald-600 rounded-full opacity-10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+
+                <!-- Brand -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-blue-600 text-white p-2 rounded-lg font-black tracking-tight text-xl">KP</div>
+                        <div>
+                            <span class="text-xl font-extrabold text-white block leading-none">KASI</span>
+                            <span class="text-xs font-bold tracking-widest text-slate-500 uppercase">Plumbing & Leak Detection</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
+                        24/7 emergency plumbers and leak-detection specialists serving Randburg, Sandton and Bryanston &mdash; PIRB registered, SANS 10254 compliant.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300">PIRB Registered</span>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300">SANS 10254 Compliant</span>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Services</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="/emergency-geyser.html" class="hover:text-white transition">Emergency Geyser Replacement</a></li>
+                        <li><a href="/leak-detection.html" class="hover:text-white transition">Leak Detection</a></li>
+                    </ul>
+                </div>
+
+                <!-- Service Areas -->
+                <div class="lg:col-span-3">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Service Areas</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="text-slate-400">Randburg <span class="text-slate-600">(HQ)</span></li>
+                        <li><a href="/locations/bryanston.html" class="hover:text-white transition">Bryanston</a></li>
+                        <li><a href="/locations/sandton.html" class="hover:text-white transition">Sandton</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="lg:col-span-3">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Get Help Now</h3>
+                    <a href="tel:+27115550123" class="flex items-center gap-2 text-white font-bold text-lg hover:text-blue-400 transition mb-3">
+                        <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 shrink-0"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2 1a11 11 0 005 5l1-2 5 2v3c0 .6-.4 1-1 1C10 20 4 14 4 7V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                        011 555 0123
+                    </a>
+                    <p class="text-sm text-emerald-500 font-medium flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping mr-2 inline-block"></span>
+                        24/7 Emergency Response
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+                <p>&copy; 2026 Kasi Leak Detectors & Plumbing. All rights reserved.</p>
+                <p>Independent registered contractor &mdash; not affiliated with OUTsurance or Discovery Insure.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Native JavaScript Link Component -->
+    <script src="/assets/js/app.js"></script>
+</body>
+</html>
