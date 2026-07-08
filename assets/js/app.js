@@ -78,8 +78,7 @@ document.getElementById('kasiAutomationForm').addEventListener('submit', async f
         }
     };
 
-    // Replace with your actual Railway n8n Webhook URL production link
-    const targetWebhookUrl = "https://your-n8n-instance.up.railway.app/webhook/lead-intake";
+    const targetWebhookUrl = "https://n8n-production-3c62.up.railway.app/webhook/lead-intake";
 
     // WhatsApp fallback so a real inquiry still reaches the business even if the
     // automated webhook above is unreachable (e.g. before it's wired up in production)
