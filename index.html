@@ -17,21 +17,17 @@
 
     <!-- Top Urgent Notice Bar -->
     <div class="bg-red-600 text-white text-xs md:text-sm font-bold text-center py-2 px-4 sticky top-0 z-50 shadow-md">
-        ⚡ Loadshedding Alert: Our backup solar systems & tools ensure 100% operation during grid outages.
+        ⚡ Loadshedding Alert: Our emergency call-line & fleet stay fully operational — grid up or down.
     </div>
 
     <!-- Main Navigation Header -->
     <header class="bg-white border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="bg-blue-600 text-white p-2 rounded-lg font-black tracking-tight text-xl">KP</div>
-                <div>
-                    <span class="text-xl font-extrabold text-slate-900 block leading-none">KASI</span>
-                    <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">Plumbing & Leak Detection</span>
-                </div>
-            </div>
+            <a href="/" class="flex items-center">
+                <img src="/assets/img/kasi-logo.webp" alt="Kasi Leak Detectors & Plumbing" width="360" height="240" class="h-14 w-auto">
+            </a>
 
-            <nav class="hidden md:flex space-x-8 font-semibold text-sm text-slate-600">
+            <nav class="hidden lg:flex space-x-8 font-semibold text-sm text-slate-600">
                 <a href="/emergency-geyser.html" class="hover:text-blue-600 transition">Geyser Repair</a>
                 <a href="/leak-detection.html" class="hover:text-blue-600 transition">Leak Detection</a>
                 <a href="/locations/bryanston.html" class="hover:text-blue-600 transition">Bryanston Office</a>
@@ -39,11 +35,12 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <a href="tel:+27115550123" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 sm:px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition inline-flex items-center space-x-2 whitespace-nowrap">
+                <a href="tel:+27115550123" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 sm:px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition inline-flex items-center space-x-2 whitespace-nowrap">
+                    <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 shrink-0"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2 1a11 11 0 005 5l1-2 5 2v3c0 .6-.4 1-1 1C10 20 4 14 4 7V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                     <span class="hidden sm:inline">Call 011 555 0123</span>
                     <span class="sm:hidden">Call Now</span>
                 </a>
-                <button @click="mobileNavOpen = !mobileNavOpen" :aria-expanded="mobileNavOpen ? 'true' : 'false'" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 text-slate-600">
+                <button @click="mobileNavOpen = !mobileNavOpen" :aria-expanded="mobileNavOpen ? 'true' : 'false'" aria-label="Toggle navigation menu" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-600">
                     <svg x-show="!mobileNavOpen" viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                     <svg x-show="mobileNavOpen" x-cloak viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 </button>
@@ -51,7 +48,7 @@
         </div>
 
         <!-- Mobile Nav Panel -->
-        <div x-show="mobileNavOpen" x-cloak x-transition @click.outside="mobileNavOpen = false" class="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+        <div x-show="mobileNavOpen" x-cloak x-transition @click.outside="mobileNavOpen = false" class="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
             <a href="/emergency-geyser.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Geyser Repair</a>
             <a href="/leak-detection.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Leak Detection</a>
             <a href="/locations/bryanston.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Bryanston Office</a>
@@ -60,76 +57,49 @@
     </header>
 
     <!-- Hero Content & Intake Engine -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12">
-
-        <!-- Copy Frame -->
-        <div class="lg:col-span-7 space-y-6 relative">
-
-            <!-- Decorative 3D Hero Illustration: Geyser Tank + Water Droplet -->
-            <svg viewBox="0 0 200 200" aria-hidden="true" class="hidden lg:block absolute -top-6 right-0 w-44 h-44 pointer-events-none select-none drop-shadow-xl anim-pop-in" style="animation-delay:0.1s">
-                <defs>
-                    <linearGradient id="heroTankGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#93c5fd"/>
-                        <stop offset="45%" stop-color="#2563eb"/>
-                        <stop offset="100%" stop-color="#1e3a8a"/>
-                    </linearGradient>
-                    <linearGradient id="heroCapGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#dbeafe"/>
-                        <stop offset="100%" stop-color="#60a5fa"/>
-                    </linearGradient>
-                    <radialGradient id="heroGlow" cx="50%" cy="35%" r="60%">
-                        <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.35"/>
-                        <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
-                    </radialGradient>
-                    <linearGradient id="heroDropGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#6ee7b7"/>
-                        <stop offset="100%" stop-color="#047857"/>
-                    </linearGradient>
-                </defs>
-                <circle cx="100" cy="90" r="85" fill="url(#heroGlow)"/>
-                <ellipse cx="100" cy="172" rx="52" ry="10" fill="#0f172a" opacity="0.12"/>
-                <rect x="58" y="55" width="84" height="105" rx="30" fill="url(#heroTankGrad)"/>
-                <ellipse cx="100" cy="55" rx="42" ry="16" fill="url(#heroCapGrad)"/>
-                <ellipse cx="100" cy="55" rx="42" ry="16" fill="none" stroke="#1e3a8a" stroke-opacity="0.15" stroke-width="2"/>
-                <ellipse cx="80" cy="80" rx="14" ry="34" fill="#ffffff" opacity="0.25"/>
-                <rect x="92" y="30" width="16" height="20" rx="4" fill="#1e3a8a"/>
-                <circle cx="100" cy="26" r="7" fill="#1e40af"/>
-                <rect x="46" y="160" width="108" height="14" rx="7" fill="#1e293b"/>
-                <path d="M148 108 C148 122 137 132 126 132 C115 132 104 122 104 108 C104 92 126 68 126 68 C126 68 148 92 148 108 Z" fill="url(#heroDropGrad)" class="animate-bounce" style="animation-duration:3s"/>
-                <ellipse cx="119" cy="100" rx="5" ry="9" fill="#ffffff" opacity="0.3"/>
-            </svg>
-
-            <div class="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 border border-blue-200 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase anim-fade-up" style="animation-delay:0.05s">
-                <span>📍 Dispatching From: </span>
-                <span x-text="localArea" class="underline"></span>
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-none lg:max-w-xl anim-fade-up" style="animation-delay:0.15s">
-                On-Site Within 45 Mins. <span class="text-blue-600 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">PIRB Certified</span> Plumbers.
-            </h1>
-
-            <p class="text-lg text-slate-600 max-w-2xl leading-relaxed anim-fade-up" style="animation-delay:0.25s">
-                Don't risk structural damage or massive municipal water bills. Jabu and his specialized crews trace underground pipe bursts and replace failed geysers across Northern Jozi instantly. All installations comply perfectly with SANS 10254 standards.
-            </p>
-
-            <!-- Interactive Suburb Filter (Demonstrates Dynamic Value for Client Pitch) -->
-            <div class="p-4 bg-white border border-slate-200 rounded-2xl space-y-3 shadow-sm anim-fade-up" style="animation-delay:0.35s">
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Select your area for precise team status:</p>
-                <div class="flex flex-wrap gap-2">
-                    <button @click="localArea = 'Randburg'; document.getElementById('formLocation').value = 'Randburg'" :class="localArea === 'Randburg' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Randburg Hub</button>
-                    <button @click="localArea = 'Bryanston'; document.getElementById('formLocation').value = 'Bryanston'" :class="localArea === 'Bryanston' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Bryanston / Douglasdale</button>
-                    <button @click="localArea = 'Sandton'; document.getElementById('formLocation').value = 'Sandton'" :class="localArea === 'Sandton' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Sandton / Morningside</button>
-                </div>
-                <p class="text-sm text-emerald-600 font-medium flex items-center pt-1">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping mr-2 inline-block"></span>
-                    Standby vehicle confirmed available in <span x-text="localArea" class="font-bold ml-1"></span>.
-                </p>
-            </div>
+    <section class="relative overflow-hidden bg-slate-900">
+        <!-- Background Photo -->
+        <div class="absolute inset-0">
+            <img src="/assets/img/technician-hero.webp" alt="" aria-hidden="true" class="w-full h-full object-cover object-[68%_18%]">
+            <div class="absolute inset-0 bg-slate-900/65 lg:bg-slate-900/35"></div>
+            <div class="absolute inset-0 hidden lg:block bg-gradient-to-r from-slate-900 from-0% via-slate-900 via-60% to-transparent to-90%"></div>
         </div>
 
-        <!-- Automation Lead Form Engine -->
-        <div class="lg:col-span-5 anim-fade-up" style="animation-delay:0.2s">
-            <div class="bg-white border border-slate-200 shadow-2xl rounded-3xl p-6 sm:p-8 space-y-6">
+        <main class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+            <!-- Copy Frame -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm text-blue-100 border border-white/20 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase anim-fade-up" style="animation-delay:0.05s">
+                    <span>📍 Dispatching From: </span>
+                    <span x-text="localArea" class="underline"></span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-black text-white tracking-tight leading-none anim-fade-up" style="animation-delay:0.15s">
+                    On-Site Within 45 Mins. <span class="text-amber-400">PIRB Certified</span> Plumbers.
+                </h1>
+
+                <p class="text-lg text-slate-300 max-w-xl leading-relaxed anim-fade-up" style="animation-delay:0.25s">
+                    Don't risk structural damage or massive municipal water bills. Jabu and his specialized crews trace underground pipe bursts and replace failed geysers across Northern Jozi instantly. All installations comply perfectly with SANS 10254 standards.
+                </p>
+
+                <!-- Interactive Suburb Filter (Demonstrates Dynamic Value for Client Pitch) -->
+                <div class="p-4 bg-white border border-slate-200 rounded-2xl space-y-3 shadow-2xl max-w-xl anim-fade-up" style="animation-delay:0.35s">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Select your area for precise team status:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button @click="localArea = 'Randburg'; document.getElementById('formLocation').value = 'Randburg'" :class="localArea === 'Randburg' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Randburg Hub</button>
+                        <button @click="localArea = 'Bryanston'; document.getElementById('formLocation').value = 'Bryanston'" :class="localArea === 'Bryanston' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Bryanston / Douglasdale</button>
+                        <button @click="localArea = 'Sandton'; document.getElementById('formLocation').value = 'Sandton'" :class="localArea === 'Sandton' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Sandton / Morningside</button>
+                    </div>
+                    <p class="text-sm text-blue-600 font-medium flex items-center pt-1">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping mr-2 inline-block"></span>
+                        Standby vehicle confirmed available in <span x-text="localArea" class="font-bold ml-1"></span>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Automation Lead Form Engine -->
+            <div class="lg:col-span-5 anim-fade-up" style="animation-delay:0.2s">
+                <div class="bg-white border border-slate-200 shadow-2xl rounded-3xl p-6 sm:p-8 space-y-6">
                 <div>
                     <h2 class="text-2xl font-black text-slate-900 tracking-tight">Deploy Fleet Engine</h2>
                     <p class="text-sm text-slate-500 mt-1">Our system coordinates your inquiry instantly via WhatsApp for rapid dispatching.</p>
@@ -175,37 +145,28 @@
             </div>
         </div>
     </main>
+    </section>
 
     <!-- Footer -->
-    <footer class="relative bg-slate-900 text-slate-400 overflow-hidden">
-        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-500"></div>
+    <footer class="relative bg-slate-900 text-slate-300 overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-amber-400"></div>
         <div class="absolute -top-24 -left-24 w-72 h-72 bg-blue-600 rounded-full opacity-10 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-emerald-600 rounded-full opacity-10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-amber-500 rounded-full opacity-10 blur-3xl pointer-events-none"></div>
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
 
                 <!-- Brand -->
-                <div class="lg:col-span-4 space-y-4">
-                    <div class="flex items-center space-x-3">
-                        <div class="bg-blue-600 text-white p-2 rounded-lg font-black tracking-tight text-xl">KP</div>
-                        <div>
-                            <span class="text-xl font-extrabold text-white block leading-none">KASI</span>
-                            <span class="text-xs font-bold tracking-widest text-slate-500 uppercase">Plumbing & Leak Detection</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
+                <div class="sm:col-span-2 lg:col-span-3 space-y-4">
+                    <img src="/assets/img/kasi-logo.webp" alt="Kasi Leak Detectors & Plumbing" width="360" height="240" class="h-14 w-auto">
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-xs">
                         24/7 emergency plumbers and leak-detection specialists serving Randburg, Sandton and Bryanston &mdash; PIRB registered, SANS 10254 compliant.
                     </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300">PIRB Registered</span>
-                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300">SANS 10254 Compliant</span>
-                    </div>
                 </div>
 
                 <!-- Services -->
-                <div class="lg:col-span-2">
-                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Services</h3>
+                <div class="order-4 sm:order-none lg:col-span-2">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Services</h3>
                     <ul class="space-y-2.5 text-sm">
                         <li><a href="/emergency-geyser.html" class="hover:text-white transition">Emergency Geyser Replacement</a></li>
                         <li><a href="/leak-detection.html" class="hover:text-white transition">Leak Detection</a></li>
@@ -213,30 +174,42 @@
                 </div>
 
                 <!-- Service Areas -->
-                <div class="lg:col-span-3">
-                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Service Areas</h3>
+                <div class="order-5 sm:order-none lg:col-span-3">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Service Areas</h3>
                     <ul class="space-y-2.5 text-sm">
-                        <li class="text-slate-400">Randburg <span class="text-slate-600">(HQ)</span></li>
+                        <li class="text-slate-300">Randburg <span class="text-slate-500">(HQ)</span></li>
                         <li><a href="/locations/bryanston.html" class="hover:text-white transition">Bryanston</a></li>
                         <li><a href="/locations/sandton.html" class="hover:text-white transition">Sandton</a></li>
                     </ul>
                 </div>
 
                 <!-- Contact -->
-                <div class="lg:col-span-3">
-                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Get Help Now</h3>
+                <div class="order-2 sm:order-none lg:col-span-2">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Get Help Now</h3>
                     <a href="tel:+27115550123" class="flex items-center gap-2 text-white font-bold text-lg hover:text-blue-400 transition mb-3">
                         <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 shrink-0"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2 1a11 11 0 005 5l1-2 5 2v3c0 .6-.4 1-1 1C10 20 4 14 4 7V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                         011 555 0123
                     </a>
-                    <p class="text-sm text-emerald-500 font-medium flex items-center">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping mr-2 inline-block"></span>
+                    <p class="text-sm text-blue-400 font-medium flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping mr-2 inline-block"></span>
                         24/7 Emergency Response
                     </p>
                 </div>
+
+                <!-- Certified -->
+                <div class="order-3 sm:order-none lg:col-span-2">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Certified</h3>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-3 text-center">
+                        <img src="/assets/img/trust-badge-shield-v2.webp" alt="Certified plumbing shield badge" width="215" height="240" class="h-16 w-auto object-contain">
+                        <div class="flex flex-col gap-1.5 items-center">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold text-slate-200 w-fit">PIRB Registered</span>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold text-slate-200 w-fit">SANS 10254 Compliant</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
                 <p>&copy; 2026 Kasi Leak Detectors & Plumbing. All rights reserved.</p>
                 <p>Independent registered contractor &mdash; not affiliated with OUTsurance or Discovery Insure.</p>
             </div>
