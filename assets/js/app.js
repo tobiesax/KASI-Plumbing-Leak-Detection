@@ -30,7 +30,7 @@ function getStatusEl() {
 function showStatus(html, variant) {
     const el = getStatusEl();
     const palette = variant === 'success'
-        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+        ? 'bg-blue-50 text-blue-700 border border-blue-200'
         : 'bg-amber-50 text-amber-700 border border-amber-200';
     el.className = 'mt-4 text-sm font-semibold rounded-xl px-4 py-3 text-center space-y-2 ' + palette;
     el.innerHTML = html;
@@ -96,7 +96,11 @@ document.getElementById('kasiAutomationForm').addEventListener('submit', async f
         });
 
         if (response.ok) {
-            showStatus('&#9989; Connection established! Jabu\'s AI dispatcher has received your request &mdash; check your WhatsApp inside 30 seconds.', 'success');
+            showStatus(
+                '&#9989; Request logged in our dispatch system. Tap below to open WhatsApp and confirm with Jabu directly &mdash; he\'ll reply right away.<br>' +
+                `<a href="${waUrl}" target="_blank" rel="noopener" class="inline-block mt-1 bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-lg transition">Confirm via WhatsApp</a>`,
+                'success'
+            );
             document.getElementById('kasiAutomationForm').reset();
         } else {
             throw new Error("Server transmission error.");
@@ -105,7 +109,7 @@ document.getElementById('kasiAutomationForm').addEventListener('submit', async f
         console.error("Pipeline failure:", error);
         showStatus(
             '&#9888;&#65039; Our booking system didn\'t respond. Tap below to send your request straight to us on WhatsApp, or call 011 555 0123.<br>' +
-            `<a href="${waUrl}" target="_blank" rel="noopener" class="inline-block mt-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg transition">Send via WhatsApp</a>`,
+            `<a href="${waUrl}" target="_blank" rel="noopener" class="inline-block mt-1 bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-lg transition">Send via WhatsApp</a>`,
             'error'
         );
     } finally {
