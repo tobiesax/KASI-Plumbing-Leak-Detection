@@ -14,6 +14,36 @@ if ('IntersectionObserver' in window) {
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
 }
 
+const LEAD_WEBHOOK_URL = "https://n8n-production-3c62.up.railway.app/webhook/lead-intake";
+
+// Fire-and-forget ping to the n8n webhook when a visitor uses the quick WhatsApp
+// button (floating bubble / mobile sticky bar) instead of the full lead form.
+// There's no name/phone/suburb on this path, so lead_data is filled with
+// placeholders -- this won't trigger a WhatsApp confirmation send (no valid
+// number), it just gives the dispatch system visibility into these clicks.
+// Never blocks or delays the wa.me redirect the button already performs.
+function pingWhatsAppIntent(clickSource) {
+    fetch(LEAD_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            meta: {
+                source: "whatsapp_quick_click",
+                click_source: clickSource,
+                timestamp: new Date().toISOString(),
+                country_code: "ZA"
+            },
+            lead_data: {
+                name: "Website visitor (quick WhatsApp click, no form submitted)",
+                whatsapp_formatted_number: "",
+                suburb: "",
+                incident_type: "Quick WhatsApp Click",
+                customer_description: "Tapped the WhatsApp button directly instead of completing the lead form."
+            }
+        })
+    }).catch(() => {});
+}
+
 // Inline status banner (replaces blocking alert() popups)
 function getStatusEl() {
     let el = document.getElementById('formStatus');
@@ -40,9 +70,10 @@ document.getElementById('kasiAutomationForm').addEventListener('submit', async f
     e.preventDefault();
 
     const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
     submitBtn.disabled = true;
     submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
-    submitBtn.innerText = "Processing System Routing...";
+    submitBtnText.innerText = "Processing System Routing...";
 
     // Extract DOM values
     const rawName = document.getElementById('formName').value.trim();
@@ -78,8 +109,6 @@ document.getElementById('kasiAutomationForm').addEventListener('submit', async f
         }
     };
 
-    const targetWebhookUrl = "https://n8n-production-3c62.up.railway.app/webhook/lead-intake";
-
     // WhatsApp fallback so a real inquiry still reaches the business even if the
     // automated webhook above is unreachable (e.g. before it's wired up in production)
     const businessWhatsAppNumber = "27115550123";
@@ -87,7 +116,7 @@ document.getElementById('kasiAutomationForm').addEventListener('submit', async f
     const waUrl = `https://wa.me/${businessWhatsAppNumber}?text=${encodeURIComponent(waMessage)}`;
 
     try {
-        const response = await fetch(targetWebhookUrl, {
+        const response = await fetch(LEAD_WEBHOOK_URL, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -96,9 +125,12 @@ document.getElementById('kasiAutomationForm').addEventListener('submit', async f
         });
 
         if (response.ok) {
+            if (window.gtag) {
+                gtag('event', 'form_submit', { event_label: rawLocation });
+            }
             showStatus(
                 '&#9989; Request logged in our dispatch system. Tap below to open WhatsApp and confirm with Jabu directly &mdash; he\'ll reply right away.<br>' +
-                `<a href="${waUrl}" target="_blank" rel="noopener" class="inline-block mt-1 bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-lg transition">Confirm via WhatsApp</a>`,
+                `<a href="${waUrl}" target="_blank" rel="noopener" onclick="if(window.gtag){gtag('event','whatsapp_click',{event_label:'form_confirmation'})}" class="inline-block mt-1 bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-lg transition">Confirm via WhatsApp</a>`,
                 'success'
             );
             document.getElementById('kasiAutomationForm').reset();
@@ -109,12 +141,12 @@ document.getElementById('kasiAutomationForm').addEventListener('submit', async f
         console.error("Pipeline failure:", error);
         showStatus(
             '&#9888;&#65039; Our booking system didn\'t respond. Tap below to send your request straight to us on WhatsApp, or call 011 555 0123.<br>' +
-            `<a href="${waUrl}" target="_blank" rel="noopener" class="inline-block mt-1 bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-lg transition">Send via WhatsApp</a>`,
+            `<a href="${waUrl}" target="_blank" rel="noopener" onclick="if(window.gtag){gtag('event','whatsapp_click',{event_label:'form_fallback'})}" class="inline-block mt-1 bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-lg transition">Send via WhatsApp</a>`,
             'error'
         );
     } finally {
         submitBtn.disabled = false;
         submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-        submitBtn.innerText = "Initiate AI WhatsApp Dispatch";
+        submitBtnText.innerText = "Initiate AI WhatsApp Dispatch";
     }
 });

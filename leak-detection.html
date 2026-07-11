@@ -64,8 +64,17 @@
         ]
     }
     </script>
+
+    <!-- Google Analytics 4 -- TODO: replace G-XXXXXXXXXX with the real GA4 Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased" x-data="{ localArea: 'Randburg', openFaq: 1, mobileNavOpen: false }">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased pb-16 lg:pb-0" x-data="{ localArea: 'Randburg', openFaq: 1, mobileNavOpen: false }">
 
     <!-- Top Urgent Notice Bar -->
     <div class="bg-red-600 text-white text-xs md:text-sm font-bold text-center py-2 px-4 sticky top-0 z-50 shadow-md">
@@ -82,12 +91,12 @@
             <nav class="hidden lg:flex space-x-8 font-semibold text-sm text-slate-600">
                 <a href="/emergency-geyser.html" class="hover:text-blue-600 transition">Geyser Repair</a>
                 <a href="/leak-detection.html" class="text-blue-600 border-b-2 border-blue-600 pb-1" aria-current="page">Leak Detection</a>
-                <a href="/locations/bryanston.html" class="hover:text-blue-600 transition">Bryanston Office</a>
-                <a href="/locations/sandton.html" class="hover:text-blue-600 transition">Sandton Office</a>
+                <a href="/locations/bryanston.html" class="hover:text-blue-600 transition">Bryanston</a>
+                <a href="/locations/sandton.html" class="hover:text-blue-600 transition">Sandton</a>
             </nav>
 
             <div class="flex items-center gap-2">
-                <a href="tel:+27115550123" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 sm:px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition inline-flex items-center space-x-2 whitespace-nowrap">
+                <a href="tel:+27115550123" onclick="if(window.gtag){gtag('event','call_click',{event_label:'header'})}" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 sm:px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition inline-flex items-center space-x-2 whitespace-nowrap">
                     <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 shrink-0"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2 1a11 11 0 005 5l1-2 5 2v3c0 .6-.4 1-1 1C10 20 4 14 4 7V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                     <span class="hidden sm:inline">Call 011 555 0123</span>
                     <span class="sm:hidden">Call Now</span>
@@ -103,8 +112,8 @@
         <div x-show="mobileNavOpen" x-cloak x-transition @click.outside="mobileNavOpen = false" class="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
             <a href="/emergency-geyser.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Geyser Repair</a>
             <a href="/leak-detection.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-blue-600">Leak Detection</a>
-            <a href="/locations/bryanston.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Bryanston Office</a>
-            <a href="/locations/sandton.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Sandton Office</a>
+            <a href="/locations/bryanston.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Bryanston</a>
+            <a href="/locations/sandton.html" class="block px-2 py-2.5 rounded-lg font-semibold text-sm text-slate-700 hover:bg-slate-50">Sandton</a>
         </div>
     </header>
 
@@ -113,8 +122,9 @@
         <!-- Background Photo -->
         <div class="absolute inset-0">
             <img src="/assets/img/cutaway-house-plumbing.webp" alt="" aria-hidden="true" class="w-full h-full object-cover object-[50%_35%]">
-            <div class="absolute inset-0 bg-slate-900/65 lg:bg-slate-900/35"></div>
-            <div class="absolute inset-0 hidden lg:block bg-gradient-to-r from-slate-900 from-0% via-slate-900 via-60% to-transparent to-90%"></div>
+            <div class="absolute inset-0 bg-slate-900/50 lg:bg-slate-900/10"></div>
+            <div class="absolute inset-0 hidden lg:block bg-gradient-to-r from-slate-900 from-0% via-slate-900 via-42% to-transparent to-68%"></div>
+            <div class="absolute inset-0 lg:hidden bg-gradient-to-t from-slate-900 via-slate-900/60 to-slate-900/20"></div>
         </div>
 
         <main class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -127,80 +137,60 @@
                 <span x-text="localArea" class="underline"></span>
             </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-none anim-fade-up" style="animation-delay:0.15s">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight sm:leading-none anim-fade-up" style="animation-delay:0.15s">
                 Find The Leak &mdash; <span class="text-amber-400">Without Digging Up</span> The Garden.
             </h1>
 
-            <p class="text-lg text-slate-300 max-w-2xl leading-relaxed anim-fade-up" style="animation-delay:0.25s">
+            <p class="text-lg text-white max-w-2xl leading-relaxed anim-fade-up" style="animation-delay:0.25s">
                 A hidden pipe leak doesn't just spike your municipal water bill &mdash; left long enough it undermines slabs and foundations. Our crews use acoustic listening devices, thermal imaging, tracer gas and pressure isolation testing to pinpoint the leak to within centimetres, so any digging is small and targeted, not a trench across your lawn.
             </p>
 
             <!-- Interactive Suburb Filter -->
-            <div class="p-4 bg-white border border-slate-200 rounded-2xl space-y-3 shadow-sm anim-fade-up" style="animation-delay:0.35s">
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Select your area for precise team status:</p>
-                <div class="flex flex-wrap gap-2">
-                    <button @click="localArea = 'Randburg'; document.getElementById('formLocation').value = 'Randburg'" :class="localArea === 'Randburg' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Randburg Hub</button>
-                    <button @click="localArea = 'Bryanston'; document.getElementById('formLocation').value = 'Bryanston'" :class="localArea === 'Bryanston' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Bryanston / Douglasdale</button>
-                    <button @click="localArea = 'Sandton'; document.getElementById('formLocation').value = 'Sandton'" :class="localArea === 'Sandton' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Sandton / Morningside</button>
+            <div class="p-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl space-y-3 shadow-2xl anim-fade-up text-center" style="animation-delay:0.35s">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Select your area for precise team status:</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button @click="localArea = 'Randburg'; document.getElementById('formLocation').value = 'Randburg'" :class="localArea === 'Randburg' ? 'bg-blue-600 text-white' : 'bg-white/10 text-white'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Randburg Hub</button>
+                    <button @click="localArea = 'Bryanston'; document.getElementById('formLocation').value = 'Bryanston'" :class="localArea === 'Bryanston' ? 'bg-blue-600 text-white' : 'bg-white/10 text-white'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Bryanston / Douglasdale</button>
+                    <button @click="localArea = 'Sandton'; document.getElementById('formLocation').value = 'Sandton'" :class="localArea === 'Sandton' ? 'bg-blue-600 text-white' : 'bg-white/10 text-white'" class="px-4 py-2 rounded-xl text-xs font-bold transition">Sandton / Morningside</button>
                 </div>
-                <p class="text-sm text-blue-600 font-medium flex items-center pt-1">
-                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping mr-2 inline-block"></span>
+                <p class="text-sm text-amber-400 font-medium flex items-center justify-center pt-1">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping mr-2 inline-block"></span>
                     Standby leak-detection unit available in <span x-text="localArea" class="font-bold ml-1"></span>.
                 </p>
-            </div>
-
-            <!-- Trust Row -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 anim-fade-up" style="animation-delay:0.45s">
-                <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
-                    <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mx-auto mb-1 text-blue-600"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <p class="text-lg font-black text-blue-600">45<span class="text-xs align-top">min</span></p>
-                    <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Dispatch time</p>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
-                    <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mx-auto mb-1 text-blue-600"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                    <p class="text-lg font-black text-blue-600">Zero-Dig</p>
-                    <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Non-invasive method</p>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
-                    <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mx-auto mb-1 text-blue-600"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                    <p class="text-lg font-black text-blue-600">Same-Day</p>
-                    <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Leak report issued</p>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
-                    <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mx-auto mb-1 text-blue-600"><path d="M4 21V9l8-5 8 5v12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-                    <p class="text-lg font-black text-blue-600">PIRB</p>
-                    <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Registered installer</p>
-                </div>
             </div>
         </div>
 
         <!-- Automation Lead Form Engine -->
         <div class="lg:col-span-5 anim-fade-up" style="animation-delay:0.2s">
-            <div class="bg-white border border-slate-200 shadow-2xl rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 shadow-2xl rounded-3xl p-6 sm:p-8 space-y-6">
                 <div>
-                    <h2 class="text-2xl font-black text-slate-900 tracking-tight">Deploy Fleet Engine</h2>
-                    <p class="text-sm text-slate-500 mt-1">Our system coordinates your inquiry instantly via WhatsApp for rapid dispatching.</p>
+                    <h2 class="text-2xl font-black text-white tracking-tight">Deploy Fleet Engine</h2>
+                    <p class="text-sm text-slate-300 mt-1">Our system coordinates your inquiry instantly via WhatsApp for rapid dispatching.</p>
                 </div>
 
                 <form id="kasiAutomationForm" class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Your Full Name</label>
-                        <input type="text" id="formName" required placeholder="Sipho Dlamini" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none font-medium transition text-slate-900">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Your Full Name</label>
+                        <input type="text" id="formName" required placeholder="Sipho Dlamini" class="w-full px-4 py-3 bg-white/90 border border-white/20 rounded-xl focus:ring-2 focus:ring-blue-400 focus:bg-white outline-none font-medium transition text-slate-900">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">WhatsApp Cell Number</label>
-                        <input type="tel" id="formPhone" required placeholder="083 123 4567" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none font-medium transition text-slate-900">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">WhatsApp Cell Number</label>
+                        <input type="tel" id="formPhone" required placeholder="083 123 4567" class="w-full px-4 py-3 bg-white/90 border border-white/20 rounded-xl focus:ring-2 focus:ring-blue-400 focus:bg-white outline-none font-medium transition text-slate-900">
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Current Suburb</label>
-                            <input type="text" id="formLocation" required placeholder="e.g. Bryanston" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none font-medium transition text-slate-900">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Current Suburb</label>
+                            <select id="formLocation" required :value="localArea" @change="localArea = $event.target.value" class="w-full px-4 py-3 bg-white/90 border border-white/20 rounded-xl focus:ring-2 focus:ring-blue-400 focus:bg-white outline-none font-medium transition text-slate-900">
+                                <option value="Randburg">Randburg</option>
+                                <option value="Bryanston">Bryanston / Douglasdale</option>
+                                <option value="Sandton">Sandton / Morningside</option>
+                            </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Emergency Type</label>
-                            <select id="formIncident" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none font-medium transition bg-white text-slate-900">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Emergency Type</label>
+                            <select id="formIncident" class="w-full px-4 py-3 bg-white/90 border border-white/20 rounded-xl focus:ring-2 focus:ring-blue-400 focus:bg-white outline-none font-medium transition text-slate-900">
                                 <option value="Burst Geyser">Burst Geyser</option>
                                 <option value="Underground Leak" selected>Pipe Burst / Leak</option>
                                 <option value="Blocked Drain">Blocked Drain</option>
@@ -210,13 +200,14 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Briefly Describe the Damage</label>
-                        <textarea id="formDetails" rows="3" required placeholder="Water bill has spiked, or a damp patch keeps appearing on the lawn / wall..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none font-medium transition text-slate-900"></textarea>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Briefly Describe the Damage <span class="normal-case font-medium text-slate-400">(optional)</span></label>
+                        <textarea id="formDetails" rows="3" placeholder="Water bill has spiked, or a damp patch keeps appearing on the lawn / wall..." class="w-full px-4 py-3 bg-white/90 border border-white/20 rounded-xl focus:ring-2 focus:ring-blue-400 focus:bg-white outline-none font-medium transition text-slate-900"></textarea>
                     </div>
 
                     <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-150 flex justify-center items-center space-x-2">
-                        <span>Initiate AI WhatsApp Dispatch</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        <svg viewBox="0 0 32 32" class="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="16" fill="#25D366"/><path fill="#FFFFFF" d="M16.001 6.4c-5.302 0-9.601 4.298-9.601 9.6 0 1.694.446 3.322 1.293 4.755L6.4 25.6l4.994-1.31a9.55 9.55 0 004.607 1.174h.004c5.301 0 9.599-4.298 9.599-9.6 0-2.565-.999-4.976-2.812-6.788A9.532 9.532 0 0016.001 6.4zm5.614 13.716c-.233.657-1.157 1.204-1.897 1.362-.505.107-1.164.192-3.384-.727-2.845-1.178-4.676-4.07-4.818-4.258-.137-.187-1.153-1.534-1.153-2.926 0-1.392.73-2.075.988-2.359.234-.257.51-.322.68-.322.17 0 .34.002.489.009.157.008.367-.06.575.438.234.559.795 1.928.865 2.069.07.14.117.304.023.492-.093.187-.14.304-.28.469-.14.164-.294.367-.42.492-.14.14-.286.29-.123.567.164.28.729 1.203 1.565 1.949 1.075.958 1.981 1.255 2.263 1.396.28.14.443.117.607-.07.164-.187.7-.816.887-1.096.187-.28.373-.234.63-.14.257.093 1.63.769 1.909.909.28.14.466.21.535.327.07.117.07.677-.163 1.334z"/></svg>
+                        <span id="submitBtnText">Initiate AI WhatsApp Dispatch</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 animate-arrow-nudge" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
                     </button>
                 </form>
             </div>
@@ -224,99 +215,149 @@
     </main>
     </section>
 
+    <!-- Trust Stats Band -->
+    <section class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6 lg:gap-x-10 lg:divide-x lg:divide-slate-200">
+                <div class="flex items-center gap-3">
+                    <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-xl font-black text-slate-900 leading-none">45<span class="text-sm font-bold">min</span></p>
+                        <p class="text-xs font-semibold text-slate-500 mt-1">Dispatch Time</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 lg:pl-6">
+                    <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-xl font-black text-slate-900 leading-none">Zero-Dig</p>
+                        <p class="text-xs font-semibold text-slate-500 mt-1">Non-Invasive Method</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 lg:pl-6">
+                    <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-xl font-black text-slate-900 leading-none">Same-Day</p>
+                        <p class="text-xs font-semibold text-slate-500 mt-1">Leak Report Issued</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 lg:pl-6">
+                    <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6"><path d="M4 21V9l8-5 8 5v12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-xl font-black text-slate-900 leading-none">PIRB</p>
+                        <p class="text-xs font-semibold text-slate-500 mt-1">Registered Installer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Detection Methods Section -->
-    <section class="bg-white border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-            <div class="max-w-2xl mb-12">
-                <p class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">How We Find It</p>
-                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Four Ways We Trace A Leak Without Guessing</h2>
-                <p class="text-slate-600 mt-4 leading-relaxed">
+    <section class="relative bg-slate-900 overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-blue-600 rounded-full opacity-10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-500 rounded-full opacity-10 blur-3xl pointer-events-none"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            <div class="max-w-2xl mb-12 reveal">
+                <p class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">How We Find It</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Four Ways We Trace A Leak Without Guessing</h2>
+                <p class="text-slate-300 mt-4 leading-relaxed">
                     Digging blind wastes your garden, your driveway and your money. We layer these techniques until the leak is pinpointed, then dig once, in the right spot.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:0ms">
+                <div class="reveal bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5" style="transition-delay:0ms">
                     <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">
                         <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M4 14v-4M9 17v-10M14 20v-16M19 14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                     </div>
-                    <h3 class="font-bold text-slate-900 mb-1">Acoustic Listening Devices</h3>
-                    <p class="text-sm text-slate-600">Ground microphones and listening rods amplify the faint hiss of pressurised water escaping underground, narrowing the leak to within centimetres.</p>
+                    <h3 class="font-bold text-white mb-1">Acoustic Listening Devices</h3>
+                    <p class="text-sm text-white/80">Ground microphones and listening rods amplify the faint hiss of pressurised water escaping underground, narrowing the leak to within centimetres.</p>
                 </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:80ms">
+                <div class="reveal bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5" style="transition-delay:80ms">
                     <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">
                         <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M12 14V5a2 2 0 10-4 0v9a4 4 0 104 0z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                     </div>
-                    <h3 class="font-bold text-slate-900 mb-1">Thermal Imaging</h3>
-                    <p class="text-sm text-slate-600">A thermal camera reveals the temperature trace a leak leaves on slab and screed &mdash; ideal for under-floor and in-wall leaks acoustic alone can miss.</p>
+                    <h3 class="font-bold text-white mb-1">Thermal Imaging</h3>
+                    <p class="text-sm text-white/80">A thermal camera reveals the temperature trace a leak leaves on slab and screed &mdash; ideal for under-floor and in-wall leaks acoustic alone can miss.</p>
                 </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:160ms">
+                <div class="reveal bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5" style="transition-delay:160ms">
                     <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">
                         <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="14" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
                     </div>
-                    <h3 class="font-bold text-slate-900 mb-1">Tracer Gas Injection</h3>
-                    <p class="text-sm text-slate-600">For stubborn leaks we isolate the line, inject a safe hydrogen-nitrogen tracer gas, and follow it to the surface with a gas detector.</p>
+                    <h3 class="font-bold text-white mb-1">Tracer Gas Injection</h3>
+                    <p class="text-sm text-white/80">For stubborn leaks we isolate the line, inject a safe hydrogen-nitrogen tracer gas, and follow it to the surface with a gas detector.</p>
                 </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 reveal" style="transition-delay:240ms">
+                <div class="reveal bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5" style="transition-delay:240ms">
                     <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center mb-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">
                         <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l4-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                     </div>
-                    <h3 class="font-bold text-slate-900 mb-1">Pressure Isolation Testing</h3>
-                    <p class="text-sm text-slate-600">Section-by-section pressure testing confirms exactly which line is losing pressure, ruling healthy pipework out before any digging starts.</p>
+                    <h3 class="font-bold text-white mb-1">Pressure Isolation Testing</h3>
+                    <p class="text-sm text-white/80">Section-by-section pressure testing confirms exactly which line is losing pressure, ruling healthy pipework out before any digging starts.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Cost Of Ignoring A Leak Section -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-6 space-y-5 reveal">
-            <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Why Speed Matters</p>
-            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-                The Cost Of Ignoring A Hidden Leak
-            </h2>
-            <p class="text-slate-600 leading-relaxed">
-                A slow underground leak rarely announces itself &mdash; until the municipal bill spikes, a damp patch spreads across the lawn, or a slab starts to crack. Left unchecked, standing moisture undermines foundations and invites mould into wall cavities.
-            </p>
-            <p class="text-slate-600 leading-relaxed">
-                Finding it early keeps the fix small: a targeted dig at one point, instead of trenching a whole line or underpinning a slab.
-            </p>
-            <img src="/assets/img/tools-flatlay-blue-circle.webp" alt="Kasi Plumbing's diagnostic and fitting toolkit" width="554" height="554" class="hidden lg:block w-full max-w-xs aspect-square object-cover rounded-2xl shadow-xl">
-        </div>
+    <section class="relative bg-slate-900 overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-amber-500 rounded-full opacity-10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-blue-600 rounded-full opacity-10 blur-3xl pointer-events-none"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-6 space-y-5 reveal">
+                <p class="text-xs font-bold uppercase tracking-widest text-amber-400">Why Speed Matters</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                    The Cost Of Ignoring A Hidden Leak
+                </h2>
+                <p class="text-slate-300 leading-relaxed">
+                    A slow underground leak rarely announces itself &mdash; until the municipal bill spikes, a damp patch spreads across the lawn, or a slab starts to crack. Left unchecked, standing moisture undermines foundations and invites mould into wall cavities.
+                </p>
+                <p class="text-slate-300 leading-relaxed">
+                    Finding it early keeps the fix small: a targeted dig at one point, instead of trenching a whole line or underpinning a slab.
+                </p>
+                <img src="/assets/img/tools-flatlay-blue-circle.webp" alt="Kasi Plumbing's diagnostic and fitting toolkit" width="554" height="554" class="hidden lg:block w-full max-w-xs aspect-square object-cover rounded-2xl shadow-xl">
+            </div>
 
-        <div class="lg:col-span-6 reveal" style="transition-delay:120ms">
-            <div class="bg-white border border-slate-200 shadow-xl rounded-3xl p-6 sm:p-8">
-                <h3 class="text-lg font-black text-slate-900 mb-6">From Call-Out To Confirmed Leak Point</h3>
-                <ol class="space-y-5">
-                    <li class="flex items-start space-x-4">
-                        <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">1</span>
-                        <div>
-                            <p class="font-bold text-slate-900">Call or dispatch online</p>
-                            <p class="text-sm text-slate-600">We're on-site within 45 minutes with acoustic and thermal equipment ready.</p>
-                        </div>
-                    </li>
-                    <li class="flex items-start space-x-4">
-                        <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">2</span>
-                        <div>
-                            <p class="font-bold text-slate-900">Non-invasive scan</p>
-                            <p class="text-sm text-slate-600">Acoustic, thermal, tracer gas or pressure testing &mdash; whichever combination fits the site.</p>
-                        </div>
-                    </li>
-                    <li class="flex items-start space-x-4">
-                        <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">3</span>
-                        <div>
-                            <p class="font-bold text-slate-900">Pinpoint report issued</p>
-                            <p class="text-sm text-slate-600">A same-day written report marking the exact leak location and recommended repair.</p>
-                        </div>
-                    </li>
-                    <li class="flex items-start space-x-4">
-                        <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">4</span>
-                        <div>
-                            <p class="font-bold text-slate-900">Targeted repair</p>
-                            <p class="text-sm text-slate-600">One small, precise dig at the confirmed point &mdash; not a trench across the property.</p>
-                        </div>
-                    </li>
-                </ol>
+            <div class="lg:col-span-6 reveal" style="transition-delay:120ms">
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 shadow-xl rounded-3xl p-6 sm:p-8">
+                    <h3 class="text-lg font-black text-white mb-6">From Call-Out To Confirmed Leak Point</h3>
+                    <ol class="space-y-5">
+                        <li class="flex items-start space-x-4">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">1</span>
+                            <div>
+                                <p class="font-bold text-white">Call or dispatch online</p>
+                                <p class="text-sm text-white/80">We're on-site within 45 minutes with acoustic and thermal equipment ready.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-4">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">2</span>
+                            <div>
+                                <p class="font-bold text-white">Non-invasive scan</p>
+                                <p class="text-sm text-white/80">Acoustic, thermal, tracer gas or pressure testing &mdash; whichever combination fits the site.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-4">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">3</span>
+                            <div>
+                                <p class="font-bold text-white">Pinpoint report issued</p>
+                                <p class="text-sm text-white/80">A same-day written report marking the exact leak location and recommended repair.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-4">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),0_3px_8px_rgba(37,99,235,0.35)]">4</span>
+                            <div>
+                                <p class="font-bold text-white">Targeted repair</p>
+                                <p class="text-sm text-white/80">One small, precise dig at the confirmed point &mdash; not a trench across the property.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
             </div>
         </div>
     </section>
@@ -381,6 +422,135 @@
         </div>
     </section>
 
+    <!-- Testimonials -->
+    <section class="bg-white" x-data="{
+        scrollPos: 0,
+        autoplayTimer: null,
+        isDesktop() { return window.matchMedia('(min-width: 1024px)').matches },
+        advance() {
+            const track = this.$refs.track;
+            if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 4) {
+                track.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: track.children[0].offsetWidth + 24, behavior: 'smooth' });
+            }
+        },
+        startAutoplay() {
+            if (!this.isDesktop()) return;
+            this.stopAutoplay();
+            this.autoplayTimer = setInterval(() => this.advance(), 3500);
+        },
+        stopAutoplay() { clearInterval(this.autoplayTimer) }
+    }" x-init="startAutoplay()" @mouseenter="stopAutoplay()" @mouseleave="startAutoplay()">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            <div class="mb-8 reveal">
+                <p class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Why People Trust Us</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">What Customers Say</h2>
+            </div>
+
+            <div class="relative reveal">
+                <div
+                    x-ref="track"
+                    x-init="$nextTick(() => scrollPos = $refs.track.scrollLeft)"
+                    @scroll.debounce.100ms="scrollPos = $refs.track.scrollLeft"
+                    class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                    <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                        <div class="flex gap-0.5 text-amber-400 mb-3">
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-4">&ldquo;Geyser burst at 11pm and they were outside within the hour. Sorted the SANS paperwork for my insurance claim too &mdash; didn't have to chase anyone.&rdquo;</p>
+                        <p class="text-sm font-bold text-slate-900">T. Mokoena <span class="text-slate-500 font-medium">&middot; Randburg</span></p>
+                    </div>
+                    <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                        <div class="flex gap-0.5 text-amber-400 mb-3">
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-4">&ldquo;Used the acoustic leak detection instead of digging up the whole garden. Found it in under an hour, one small dig, done properly.&rdquo;</p>
+                        <p class="text-sm font-bold text-slate-900">A. van der Merwe <span class="text-slate-500 font-medium">&middot; Bryanston</span></p>
+                    </div>
+                    <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                        <div class="flex gap-0.5 text-amber-400 mb-3">
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-4">&ldquo;Booster pump failed on the 18th floor on a Sunday. Had someone who actually understands body corporate access on-site same day.&rdquo;</p>
+                        <p class="text-sm font-bold text-slate-900">S. Patel <span class="text-slate-500 font-medium">&middot; Sandton</span></p>
+                    </div>
+                    <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                        <div class="flex gap-0.5 text-amber-400 mb-3">
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-4">&ldquo;Blocked drain backing up into the shower on a Sunday morning. They walked me through what not to do over WhatsApp while the van was already on its way.&rdquo;</p>
+                        <p class="text-sm font-bold text-slate-900">R. Naidoo <span class="text-slate-500 font-medium">&middot; Randburg</span></p>
+                    </div>
+                    <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                        <div class="flex gap-0.5 text-amber-400 mb-3">
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-4">&ldquo;Requested a quote at 2am not expecting a reply before morning. Had one back in three minutes, and someone on-site by 7.&rdquo;</p>
+                        <p class="text-sm font-bold text-slate-900">K. Adams <span class="text-slate-500 font-medium">&middot; Bryanston</span></p>
+                    </div>
+                    <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                        <div class="flex gap-0.5 text-amber-400 mb-3">
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-4">&ldquo;The WhatsApp updates actually happened &mdash; knew exactly when the tech was 10 minutes out instead of guessing.&rdquo;</p>
+                        <p class="text-sm font-bold text-slate-900">M. Dlamini <span class="text-slate-500 font-medium">&middot; Sandton</span></p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mt-6">
+                    <p class="text-xs font-bold text-slate-500">Swipe or use the arrows to see more</p>
+                    <div class="flex gap-2">
+                        <button
+                            @click="$refs.track.scrollBy({ left: -($refs.track.children[0].offsetWidth + 24), behavior: 'smooth' })"
+                            :disabled="scrollPos <= 4"
+                            :class="scrollPos <= 4 ? 'opacity-30 cursor-not-allowed' : 'hover:bg-blue-50 hover:border-blue-300'"
+                            aria-label="Previous testimonial"
+                            class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 transition"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <button
+                            @click="advance()"
+                            :disabled="scrollPos >= $refs.track.scrollWidth - $refs.track.clientWidth - 4"
+                            :class="scrollPos >= $refs.track.scrollWidth - $refs.track.clientWidth - 4 ? 'opacity-30 cursor-not-allowed' : 'hover:bg-blue-50 hover:border-blue-300'"
+                            aria-label="Next testimonial"
+                            class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 transition"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 italic mt-4">Sample content &mdash; real Google reviews will replace these once collected.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="relative bg-slate-900 text-slate-300 overflow-hidden">
         <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-amber-400"></div>
@@ -391,15 +561,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
 
                 <!-- Brand -->
-                <div class="sm:col-span-2 lg:col-span-3 space-y-4">
+                <div class="sm:col-span-2 lg:col-span-4 space-y-4">
                     <img src="/assets/img/kasi-logo.webp" alt="Kasi Leak Detectors & Plumbing" width="360" height="240" class="h-14 w-auto">
-                    <p class="text-sm text-slate-300 leading-relaxed max-w-xs">
+                    <p class="text-sm text-white leading-relaxed max-w-xs">
                         24/7 emergency plumbers and leak-detection specialists serving Randburg, Sandton and Bryanston &mdash; PIRB registered, SANS 10254 compliant.
                     </p>
                 </div>
 
                 <!-- Services -->
-                <div class="order-4 sm:order-none lg:col-span-2">
+                <div class="order-4 sm:order-none lg:col-span-2 lg:mt-[72px]">
                     <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Services</h3>
                     <ul class="space-y-2.5 text-sm">
                         <li><a href="/emergency-geyser.html" class="hover:text-white transition">Emergency Geyser Replacement</a></li>
@@ -408,47 +578,52 @@
                 </div>
 
                 <!-- Service Areas -->
-                <div class="order-5 sm:order-none lg:col-span-3">
+                <div class="order-5 sm:order-none lg:col-span-3 lg:mt-[72px]">
                     <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Service Areas</h3>
                     <ul class="space-y-2.5 text-sm">
-                        <li class="text-slate-300">Randburg <span class="text-slate-500">(HQ)</span></li>
+                        <li class="text-white">Randburg <span class="text-slate-500">(HQ)</span></li>
                         <li><a href="/locations/bryanston.html" class="hover:text-white transition">Bryanston</a></li>
                         <li><a href="/locations/sandton.html" class="hover:text-white transition">Sandton</a></li>
                     </ul>
                 </div>
 
                 <!-- Contact -->
-                <div class="order-2 sm:order-none lg:col-span-2">
+                <div class="order-2 sm:order-none sm:col-span-2 lg:col-span-3 lg:mt-[72px]">
                     <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Get Help Now</h3>
-                    <a href="tel:+27115550123" class="flex items-center gap-2 text-white font-bold text-lg hover:text-blue-400 transition mb-3">
+                    <a href="tel:+27115550123" onclick="if(window.gtag){gtag('event','call_click',{event_label:'footer'})}" class="flex items-center gap-2 text-white font-bold text-lg hover:text-blue-400 transition mb-3">
                         <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 shrink-0"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2 1a11 11 0 005 5l1-2 5 2v3c0 .6-.4 1-1 1C10 20 4 14 4 7V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                         011 555 0123
                     </a>
-                    <p class="text-sm text-blue-400 font-medium flex items-center">
-                        <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping mr-2 inline-block"></span>
+                    <p class="text-sm text-amber-400 font-medium flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping mr-2 inline-block"></span>
                         24/7 Emergency Response
                     </p>
                 </div>
-
-                <!-- Certified -->
-                <div class="order-3 sm:order-none lg:col-span-2">
-                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Certified</h3>
-                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-3 text-center">
-                        <img src="/assets/img/trust-badge-shield-v2.webp" alt="Certified plumbing shield badge" width="215" height="240" class="h-16 w-auto object-contain">
-                        <div class="flex flex-col gap-1.5 items-center">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold text-slate-200 w-fit">PIRB Registered</span>
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold text-slate-200 w-fit">SANS 10254 Compliant</span>
-                        </div>
-                    </div>
-                </div>
             </div>
 
-            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-slate-400 text-left">
                 <p>&copy; 2026 Kasi Leak Detectors & Plumbing. All rights reserved.</p>
                 <p>Independent registered contractor &mdash; not affiliated with OUTsurance or Discovery Insure.</p>
             </div>
         </div>
     </footer>
+
+    <!-- Sticky Mobile Call/WhatsApp Bar -->
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.1)] flex">
+        <a href="tel:+27115550123" class="flex-1 flex items-center justify-center gap-2 py-3.5 font-bold text-sm text-slate-900 border-r border-slate-200" onclick="if(window.gtag){gtag('event','call_click',{event_label:'sticky_bar'})}">
+            <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 text-blue-600 shrink-0"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2 1a11 11 0 005 5l1-2 5 2v3c0 .6-.4 1-1 1C10 20 4 14 4 7V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Call Now
+        </a>
+        <a href="https://wa.me/27115550123?text=Hi%2C%20I%20need%20emergency%20plumbing%2Fleak%20assistance." target="_blank" rel="noopener" class="flex-1 flex items-center justify-center gap-2 py-3.5 font-bold text-sm text-white bg-[#25D366]" onclick="if(window.gtag){gtag('event','whatsapp_click',{event_label:'sticky_bar'})}; pingWhatsAppIntent('sticky_bar')">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 shrink-0"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.71 13.97c-.24.68-1.18 1.24-1.94 1.4-.53.11-1.21.19-3.51-.75-2.94-1.22-4.84-4.2-4.99-4.4-.15-.19-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.43.24-.27.53-.33.71-.33h.51c.16 0 .38-.06.59.46.24.58.82 1.99.89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.13.58.17.29.75 1.24 1.62 2.01 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.21.55.34.07.13.07.7-.17 1.38z"/></svg>
+            WhatsApp Us
+        </a>
+    </div>
+
+    <!-- Floating WhatsApp Bubble (Desktop) -->
+    <a href="https://wa.me/27115550123?text=Hi%2C%20I%20need%20emergency%20plumbing%2Fleak%20assistance." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" onclick="if(window.gtag){gtag('event','whatsapp_click',{event_label:'floating_bubble'})}; pingWhatsAppIntent('floating_bubble')" class="hidden lg:flex fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] shadow-xl items-center justify-center transition hover:scale-105">
+        <svg viewBox="0 0 24 24" fill="#FFFFFF" class="w-7 h-7"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.71 13.97c-.24.68-1.18 1.24-1.94 1.4-.53.11-1.21.19-3.51-.75-2.94-1.22-4.84-4.2-4.99-4.4-.15-.19-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.43.24-.27.53-.33.71-.33h.51c.16 0 .38-.06.59.46.24.58.82 1.99.89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.13.58.17.29.75 1.24 1.62 2.01 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.21.55.34.07.13.07.7-.17 1.38z"/></svg>
+    </a>
 
     <!-- Native JavaScript Link Component -->
     <script src="/assets/js/app.js"></script>
