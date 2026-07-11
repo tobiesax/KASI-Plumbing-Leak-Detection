@@ -16,6 +16,25 @@ if ('IntersectionObserver' in window) {
 
 const LEAD_WEBHOOK_URL = "https://n8n-production-3c62.up.railway.app/webhook/lead-intake";
 
+// Emergency vs routine classification per incident type, so the n8n follow-up
+// workflow (Wait node) knows whether to use the short (~2hr) or long (~24hr)
+// nudge window for a lead that goes quiet mid-conversation.
+const INCIDENT_URGENCY = {
+    "Burst Geyser": "emergency",
+    "Underground Leak": "emergency",
+    "Blocked Drain": "routine",
+    "General Plumbing": "routine"
+};
+
+// Unique per-submission ID so the n8n/Postgres side can correlate this lead
+// record with later inbound WhatsApp replies for the same conversation.
+function generateLeadId() {
+    if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+    return 'lead-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+}
+
 // Fire-and-forget ping to the n8n webhook when a visitor uses the quick WhatsApp
 // button (floating bubble / mobile sticky bar) instead of the full lead form.
 // There's no name/phone/suburb on this path, so lead_data is filled with
@@ -30,6 +49,7 @@ function pingWhatsAppIntent(clickSource) {
             meta: {
                 source: "whatsapp_quick_click",
                 click_source: clickSource,
+                lead_id: generateLeadId(),
                 timestamp: new Date().toISOString(),
                 country_code: "ZA"
             },
@@ -38,6 +58,7 @@ function pingWhatsAppIntent(clickSource) {
                 whatsapp_formatted_number: "",
                 suburb: "",
                 incident_type: "Quick WhatsApp Click",
+                urgency: "unknown",
                 customer_description: "Tapped the WhatsApp button directly instead of completing the lead form."
             }
         })
@@ -97,6 +118,7 @@ document.getElementById('kasiAutomationForm').addEventListener('submit', async f
     const leadPayload = {
         meta: {
             source: "Webflow_SEO_Silo_Page",
+            lead_id: generateLeadId(),
             timestamp: new Date().toISOString(),
             country_code: "ZA"
         },
@@ -105,6 +127,7 @@ document.getElementById('kasiAutomationForm').addEventListener('submit', async f
             whatsapp_formatted_number: cleanPhone,
             suburb: rawLocation,
             incident_type: rawIncident,
+            urgency: INCIDENT_URGENCY[rawIncident] || "routine",
             customer_description: rawDetails
         }
     };
